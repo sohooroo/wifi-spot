@@ -1,19 +1,21 @@
 import React, { useMemo, useState } from 'react'
 import MapView from '../components/MapView'
-import wifiData from '../assets/wifi.json'
+import rawData from '../assets/library.json'
+
+const libraryData = rawData.DATA 
 
 const MapPage = () => {
-
+    
     const [q, setQ]= useState('')
 
     const filtered = useMemo(()=>{
         const keyword = q.trim()
 
-        if(!keyword) return wifiData.slice(0,50)
+        if(!keyword) return libraryData.slice(0,50)
 
-            return wifiData
+            return libraryData
             .filter((x)=>
-            (x.name+ " " + x.detail)
+            (x.lbrry_name+ " " + x.adres)
             .toLowerCase()
             .includes(keyword.toLowerCase())
             )
@@ -33,9 +35,9 @@ const MapPage = () => {
             </section>
             <aside className='flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:order-first'>
                 <div className='px-5 pt-4'>
-                    <h2 className='text-base font-bold'>Wifi Spot</h2>
+                    <h2 className='text-base font-bold'>Library list</h2>
                     <p className='mt-1 text-xs text-slate-500'>
-                        전체 {wifiData.length.toLocaleString()}건 중
+                        전체 {libraryData.length.toLocaleString()}건 중
                         <b className='text-blue-600'>
                         {filtered.length}
                         </b>
@@ -54,17 +56,17 @@ const MapPage = () => {
                         <li key={idx} className='cursor-pointer rounded-xl border border-slate-200 p-3 transition hover:border-slate-300 hover:bg-slate-50'>
                             <div className='min-w-0'>
                                 <div className='truncate text-sm font-semibold'>
-                                    {item.name}
+                                    {item.lbrry_name}
                                 </div>
                                 <div className='mt-0.5 truncate text-xs text-slate-500'>
-                                    {item.detail}
+                                    {item.adres}
                                 </div>
                                 <div className='mt-2 flex flex-wrap items-center gap-1.5 text-[11px]'>
-                                    {item.category && (
-                                        <span className='rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-600'>{item.category}</span>
+                                    {item.tel_no && (
+                                        <span className='rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-600'>{item.tel_no}</span>
                                     )}
-                                    {item.phone && (
-                                        <span className='rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-600'>{item.phone}</span>
+                                    {item.fdrm_close_date && (
+                                        <span className='rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-600'>{item.fdrm_close_date}</span>
                                     )}
                                 </div>
                             </div>
