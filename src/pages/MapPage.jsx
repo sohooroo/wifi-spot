@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import MapView from '../components/MapView'
 import wifiData from '../assets/wifi.json'
 import { useLocation } from 'react-router-dom'
+import { useFavoritesContext } from '../contexts/FavoritesContext'
+import { isSameSpot } from '../hooks/useFavorites'
 
 const MapPage = () => {
     
@@ -9,6 +11,8 @@ const MapPage = () => {
     const [q, setQ] = useState('')
     const [selectedSpot, setSelectedSpot] = useState(null)
     const { state } = useLocation()
+
+    const {toggle, isFavorite} = useFavoritesContext()
 
     useEffect(() => {
         if (state?.selectedSpot) {
@@ -111,7 +115,15 @@ const MapPage = () => {
                     </div>
 
                 </div>
-                <span>0.{idx}km</span>
+                <span
+                    onClick={(e) => { e.stopPropagation(); toggle(item); }}
+                    className={`flex h-8 w-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full text-lg transition hover:bg-rose-50 ${isFavorite(item) ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'
+                    }`}
+                    role="button"
+                    aria-label={isFavorite(item) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+                >
+                    {isFavorite(item) ? '❤' : '♡'}
+                </span>
                 </li>
             ))}
 
