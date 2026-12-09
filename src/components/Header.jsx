@@ -22,7 +22,7 @@ const Header = () => {
                     </div>
                     <div className='text-xs font-bold tracking-tight'>Wifi Spot</div>
                 </NavLink>
-                <nav className='flex w-full pag-1 lg:flex-col lg:gap-2'>
+                <nav className='flex w-full gap-1 lg:flex-col lg:gap-2'>
                     <NavLink to="/map"
                     className={({isActive})=>
                     `${linkBase} ${isActive? linkActive : linkIdle}`

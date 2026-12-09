@@ -16,7 +16,7 @@ const MapPage = () => {
 
     useEffect(() => {
         if (state?.selectedSpot) {
-        selectedSpot(state.selectedSpot)
+        setSelectedSpot(state.selectedSpot)
         }
     }, [state?.selectedSpot])
 
@@ -36,11 +36,11 @@ const MapPage = () => {
 
     }, [q])
 
-    const isSameSpot = (a, b) => {
-        a?.name == b?.name &&
-        a?.lat == b?.lat &&
-        a?.lng == b?.lng
-    }
+    // const isSameSpot = (a, b) => {
+    //     a?.name == b?.name &&
+    //     a?.lat == b?.lat &&
+    //     a?.lng == b?.lng
+    // }
 
     const spotsToShow = useMemo(() => {
         if (!selectedSpot) return filtered
@@ -94,7 +94,7 @@ const MapPage = () => {
                 <li 
                 onClick={()=>setSelectedSpot(item)}
                 key={idx}    
-                className={`cursor-pointer rounded-xl border p-3 transition ${selectedSpot?.name === item.name
+                className={`cursor-pointer rounded-xl border p-3 transition ${isSameSpot(selectedSpot, item)
                     ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/20'
                     : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}>

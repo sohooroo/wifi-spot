@@ -15,6 +15,7 @@ const getStoredFavorites=()=>{
 
 export const isSameSpot = (a, b) => (
         a?.name == b?.name &&
+        a?.detail === b?.detail &&
         a?.lat == b?.lat &&
         a?.lng == b?.lng
     )
