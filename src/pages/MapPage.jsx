@@ -106,7 +106,7 @@ const MapPage = () => {
                             <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); toggle(item) }}
-                                className={`flex h-8 w-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full text-lg transition hover:bg-rose-50 ${isFavorite(item) ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'
+                                className={`flex h-8 w-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full text-lg transition hover:bg-yellow-50 ${isFavorite(item) ? 'text-yellow-500' : 'text-slate-300 hover:text-yellow-400'
                                     }`}
                                 aria-label={isFavorite(item) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
                             >
