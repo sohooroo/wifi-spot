@@ -65,7 +65,7 @@ const FavoritesPage = () => {
                                 aria-label='즐겨찾기 해제'
                                 className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-rose-50'
                             >
-                                ❤️
+                                ⭐
                             </button>
                         </div>
 
@@ -75,7 +75,7 @@ const FavoritesPage = () => {
                             state={{ selectedSpot: f }}
                             className='mt-4 block rounded-lg bg-slate-100 py-2 text-center text-xs font-semibold text-slate-700 transition hover:bg-slate-200'
                         >
-                            지도에서 보기 →
+                            지도에서 보기
                         </Link>
                     </li>
                 ))}

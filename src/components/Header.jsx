@@ -31,7 +31,7 @@ const Header = () => {
                     `${linkBase} ${isActive? linkActive : linkIdle}`
                     }
                     >
-                        <span className='text-xl leading-none'>🩷</span>
+                        <span className='text-xl leading-none'>⭐</span>
                         Favorites
                     </NavLink>
                     <NavLink to="/about"

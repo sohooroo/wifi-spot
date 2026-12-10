@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import MapView from '../components/MapView'
+import MapView, { getDirectionUrl } from '../components/MapView'
 import rawData from '../assets/library.json'
 import { useFavoritesContext } from '../contexts/FavoritesContext'
 import { isSameSpot } from '../hooks/useFavorites'
@@ -99,6 +99,9 @@ const MapPage = () => {
                                         <span className='rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-600'>{item.fdrm_close_date}</span>
                                     )}
                                 </div>
+                                <a href={getDirectionUrl(item)} target="_blank" rel="noreferror"  class="mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900">
+                                길찾기
+                                </a>
                             </div>
                             <button
                                 type="button"
@@ -107,8 +110,9 @@ const MapPage = () => {
                                     }`}
                                 aria-label={isFavorite(item) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
                             >
-                                {isFavorite(item) ? '❤' : '♡'}
+                                {isFavorite(item) ? '⭐' : '☆'}
                             </button>
+                            
                         </li>
                     ))}
                 </ul>

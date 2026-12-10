@@ -3,6 +3,10 @@ import useKakaoLoader from '../hooks/useKakaoLoader'
 import { useFavoritesContext } from '../contexts/FavoritesContext'
 import { isSameSpot } from '../hooks/useFavorites'
 
+export const getDirectionUrl=(spot)=>
+    `https://map.kakao.com/link/to/${encodeURIComponent(spot.lbrry_name)},${spot.xcnts},${spot.ydnts}`
+
+
 // 공공데이터 문자열을 HTML에 넣기 전에 이스케이프
 const escapeHtml = (value) =>
     String(value ?? '').replace(/[&<>"']/g, (c) => ({
@@ -23,14 +27,17 @@ const getLatLng = (spot) => {
 }
 
 const makeInfoHtml = (spot, fav) => `
-    <div class="p-2 min-w-[180px]">
+    <div class="p-3 w-[250px]">
         <div class="font-semibold text-sm">
-            ${fav ? '❤' : '♡'}
+            ${fav ? '⭐' : '☆'}
             ${escapeHtml(spot.lbrry_name)}
         </div>
         <div class="text-xs text-slate-500 mt-1">${escapeHtml(spot.adres || '-')}</div>
         <div class="text-xs text-slate-500">${escapeHtml(spot.tel_no || '-')}</div>
         <div class="text-xs text-slate-500">휴관 ${escapeHtml(spot.fdrm_close_date || '-')}</div>
+        <a href=${getDirectionUrl(spot)} target="_blank" rel="noreferror"  class="mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900">
+        길찾기
+        </a>
     </div>
 `
 
